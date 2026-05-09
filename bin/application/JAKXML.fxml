@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<AnchorPane fx:id="rootPane"
+    styleClass="background"
+    xmlns="http://javafx.com/javafx/8.0.171"
+    xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="application.Controller">
+    <children>
+        <StackPane AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.bottomAnchor="0.0">
+            <children>
+                <!-- MAIN MENU VBOX -->
+                <VBox alignment="CENTER" spacing="26">
+                    <children>
+                        <ImageView fx:id="logoView"
+                            preserveRatio="true"
+                            pickOnBounds="true"
+                            styleClass="responsive-logo">
+                            <image>
+                                <Image url="@Jackarologo.png"/>
+                            </image>
+                        </ImageView>
+                        <HBox alignment="CENTER" spacing="8">
+                            <padding>
+                                <Insets top="8" right="8" bottom="8" left="8"/>
+                            </padding>
+                            <children>
+                                <TextField fx:id="PlayerNametf"
+                                    promptText="Enter your name"
+                                    styleClass="player-input"
+                                    maxWidth="220"/>
+                                <Button text="Start Game"
+                                    fx:id="startButton"
+                                    styleClass="main-btn"
+                                    onAction="#switchtoScene2"
+                                    defaultButton="true"
+                                    prefWidth="130"
+                                    prefHeight="40"/>
+                            </children>
+                        </HBox>
+                        <Button text="How to Play"
+                                onAction="#showRules"
+                                styleClass="help-btn"/>
+                        <Label fx:id="warn"
+                            text="Please enter your name!"
+                            styleClass="warn-label"
+                            visible="false"
+                            minWidth="280"
+                            alignment="CENTER"/>
+                    </children>
+                </VBox>
+                <!-- RULES POPUP (as sibling to MAIN VBOX) -->
+                <VBox fx:id="rulesPopup" styleClass="rules-popup"
+                    visible="false" opacity="0" alignment="CENTER"
+                    spacing="14" maxWidth="540">
+                    <children>
+                        <Label text="How to Play Jackaroo" styleClass="rules-title"/>
+                        <Label fx:id="rulesText" wrapText="true"
+                            styleClass="rules-body"
+                            alignment="CENTER"/>
+                        <Button text="Close" onAction="#hideRulesPopup"
+                            styleClass="rules-close-btn"/>
+                    </children>
+                </VBox>
+            </children>
+        </StackPane>
+    </children>
+</AnchorPane>
